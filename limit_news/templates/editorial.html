@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block container_class %}detail-container{% endblock %}
+{% block content %}
+<nav class="back-nav"><a href="{{ url_for('editorials') }}">返回原创解读列表</a></nav>
+<article class="article-panel"><header class="article-header"><div class="article-meta"><span>多源原创解读</span><span>待人工核对</span></div><h1>{{ article.title }}</h1><div class="article-meta"><time>{{ article.created_at|local_time }}</time><span>配图 {{ article.assets|length }} 张</span></div></header>
+<div class="article-body">
+{% for block in blocks %}
+{% if block.type == 'heading' %}<h2 class="editorial-heading">{{ block.text }}</h2>
+{% elif block.type == 'paragraph' %}<p>{% if block.label %}<strong>{{ block.label }}：</strong>{% endif %}{{ block.text }}</p>
+{% elif block.type == 'notice' %}<p class="investment-notice"><strong>{{ block.text }}</strong></p>
+{% else %}<figure class="article-figure"><img src="{{ url_for('editorial_image',article_id=article.id,image_index=block.index) }}" alt="新闻配图">{% if block.asset.caption %}<figcaption>{{ block.asset.caption }}</figcaption>{% endif %}</figure>{% endif %}
+{% endfor %}
+</div>
+<details class="article-footer local-audit"><summary>本地来源与核对记录（不随公众号稿件发送）</summary>
+{% for source in article.sources %}<p>[{{ source.source_id }}] {% if external_url(source.url) %}<a href="{{ source.url }}" target="_blank" rel="noopener noreferrer">{{ source.publisher }}：{{ source.title }}</a>{% else %}{{ source.publisher }}：{{ source.title }}{% endif %}</p><p class="muted">{% if source.evidence_kind == 'article_text' %}已获取公开正文{% else %}使用来源提供的摘要/内容，未完整获取全文{% endif %} · {{ source.published_at_utc[:10] }}</p>{% endfor %}
+{% for asset in article.assets %}{% if asset.origin == 'source_article' %}<p class="muted">配图 {{ loop.index }} · {{ asset.publisher }} · 原始文件 {{ asset.original_file }} · 图片授权状态：待核实{% if asset.original_caption %}<br>{{ asset.original_caption }}{% endif %}</p>{% endif %}{% endfor %}
+{% for fact in report.facts %}<p>{{ fact.text }}</p>{% for evidence in fact.evidence %}<p class="muted">[{{ evidence.source_id }}] {{ evidence.quote }}</p>{% endfor %}{% endfor %}
+</details></article>
+{% endblock %}

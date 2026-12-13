@@ -1,0 +1,59 @@
+{
+  "core_people": [
+    {
+      "name": "马斯克",
+      "aliases": ["马斯克", "Elon Musk"],
+      "companies": ["Tesla", "特斯拉", "SpaceX", "SpaceXSI", "xAI", "X平台", "Neuralink"],
+      "public_channels": [
+        {"url": "https://x.com/elonmusk", "kind": "本人X账号"},
+        {"url": "https://ir.tesla.com/", "kind": "公司投资者披露"},
+        {"url": "https://www.spacex.com/updates/", "kind": "公司动态，运行时核实可访问性"}
+      ],
+      "angles": ["原帖/回复/转发", "自动驾驶与机器人", "AI与社交平台", "商业化和资本运作", "数据中心、电力与环境", "监管与诉讼"]
+    },
+    {
+      "name": "特朗普",
+      "aliases": ["特朗普", "川普", "Donald Trump", "Donald J. Trump"],
+      "companies": ["Trump Media", "Truth Social", "特朗普媒体"],
+      "public_channels": [
+        {"url": "https://truthsocial.com/@realDonaldTrump", "kind": "本人Truth Social账号"},
+        {"url": "https://www.whitehouse.gov/presidential-actions/", "kind": "政府正式文件，与个人发文区分"},
+        {"url": "https://www.presidency.ucsb.edu/", "kind": "公开讲话/发文档案，需核对原链接与时间"}
+      ],
+      "angles": ["最新社媒发文", "关税和出口政策", "AI与芯片", "科技大佬互动", "数字资产与相关公司", "政策落地与市场预期差"]
+    },
+    {
+      "name": "黄仁勋",
+      "aliases": ["黄仁勋", "黃仁勳", "Jensen Huang", "Jen-Hsun Huang"],
+      "companies": ["Nvidia", "NVIDIA", "英伟达", "輝達"],
+      "public_channels": [
+        {"url": "https://nvidianews.nvidia.com/", "kind": "公司公告，不冒充本人社媒"},
+        {"url": "https://investor.nvidia.com/", "kind": "投资者关系与治理披露"},
+        {"url": "https://www.sec.gov/edgar/browse/?CIK=1045810", "kind": "监管申报"}
+      ],
+      "angles": ["公开演讲/听证", "任免与复职", "董事会和公司治理", "AI芯片与供应链", "出口合规", "已核实公众争议的后续进展"]
+    },
+    {
+      "name": "扎克伯格",
+      "aliases": ["扎克伯格", "马克·扎克伯格", "特克伯格", "Mark Zuckerberg", "Zuckerberg"],
+      "companies": ["Meta", "Facebook", "Instagram", "WhatsApp", "Threads", "脸书"],
+      "public_channels": [
+        {"url": "https://www.threads.com/@zuck", "kind": "本人Threads账号，核实重定向及身份"},
+        {"url": "https://www.facebook.com/zuck", "kind": "本人Facebook账号"},
+        {"url": "https://www.instagram.com/zuck/", "kind": "本人Instagram账号"},
+        {"url": "https://about.fb.com/news/", "kind": "公司新闻"},
+        {"url": "https://investor.atmeta.com/", "kind": "投资者披露"}
+      ],
+      "angles": ["公开发文与访谈", "AI模型与智能硬件", "平台商业化", "内容政策", "竞争监管与诉讼", "资本开支与组织变化"]
+    }
+  ],
+  "related_people": [
+    {"name": "奥尔特曼", "aliases": ["奥尔特曼", "Sam Altman"], "companies": ["OpenAI"]},
+    {"name": "阿莫迪", "aliases": ["阿莫迪", "Dario Amodei"], "companies": ["Anthropic"]},
+    {"name": "库克", "aliases": ["蒂姆·库克", "Tim Cook"], "companies": ["Apple", "苹果公司"]},
+    {"name": "纳德拉", "aliases": ["纳德拉", "Satya Nadella"], "companies": ["Microsoft", "微软"]},
+    {"name": "皮查伊", "aliases": ["皮查伊", "Sundar Pichai"], "companies": ["Google", "Alphabet", "谷歌"]},
+    {"name": "贝索斯", "aliases": ["贝索斯", "Jeff Bezos"], "companies": ["Amazon", "Blue Origin", "亚马逊"]}
+  ],
+  "scope_note": "核心人物优先；关联人物用于同一产业、竞争或政策事件。公司新闻不能冒称为其负责人新发言。链接是检索入口，不代表已接通社媒API或已验证最新职位。"
+}

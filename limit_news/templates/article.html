@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block container_class %}detail-container{% endblock %}
+{% block content %}
+<nav class="back-nav"><a href="{{ back_url }}">返回新闻列表</a></nav>
+<article class="article-panel">
+  <header class="article-header">
+    <div class="article-meta"><span>{{ article.source.name }}</span><span>{{ categories.get(article.source.category, '新闻') }}</span><span>{{ content_kinds.get(article.content_kind, '新闻内容') }}</span></div>
+    <h1>{{ title }}</h1>
+    <div class="article-meta"><span>发布时间 {{ article.published_at|local_time }}</span><span>采集于 {{ article.fetched_at|local_time }}</span></div>
+    {% if article.market_tags or article.entities %}<div class="tags">{% for tag in (article.market_tags or []) %}<span class="tag">{{ tag }}</span>{% endfor %}{% for entity in (article.entities or []) %}<span class="entity-tag">{{ entity }}</span>{% endfor %}</div>{% endif %}
+  </header>
+  {% if not chinese %}<p class="notice">这篇报道的中文翻译尚未完成，当前显示原文。</p>{% elif article.original_language.startswith('en') %}<p class="translation-credit">以下为机器翻译，名称、数字及引述请结合原文核对。</p>{% endif %}
+  {% if pictures %}<figure class="article-figure"><img src="{{ pictures[0].src }}" alt="新闻配图" fetchpriority="high"><figcaption>图片来源：{{ pictures[0].credit }}</figcaption></figure>{% endif %}
+  <div class="article-body">{% for paragraph in paragraphs %}{% if paragraph.strip() %}<p>{{ paragraph.strip() }}</p>{% endif %}{% endfor %}</div>
+  {% for picture in pictures[1:] %}<figure class="article-figure"><img src="{{ picture.src }}" alt="新闻配图" loading="lazy"><figcaption>图片来源：{{ picture.credit }}</figcaption></figure>{% endfor %}
+  {% if chinese and not article.original_language.startswith('zh') %}
+  <details class="original-text"><summary>查看原文内容</summary><h2>{{ article.title_original }}</h2>{% for paragraph in original_paragraphs %}{% if paragraph.strip() %}<p>{{ paragraph.strip() }}</p>{% endif %}{% endfor %}</details>
+  {% endif %}
+  <footer class="article-footer">
+    {% if external_url(article.canonical_url) %}<a class="button secondary" href="{{ external_url(article.canonical_url) }}" target="_blank" rel="noopener noreferrer">前往 {{ article.source.name }} 阅读原文</a>{% endif %}
+    {% if article.impact_label and article.impact_label != '待研判' %}<p class="muted">{{ article.impact_label }}：仅为关键词线索，尚未核实事件的实际市场影响。</p>{% endif %}
+    <p class="muted">整理发布前，请核实内容及图文转载授权。</p>
+  </footer>
+</article>
+{% endblock %}

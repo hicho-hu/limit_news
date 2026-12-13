@@ -1,0 +1,4 @@
+interface:
+  display_name: "大佬动向与市场时事图文"
+  short_description: "追踪科技大佬与政治人物热点，生成含原文配图和市场观察的中文公众号稿"
+  default_prompt: "使用 $tech-leaders-market-news，围绕马斯克、特朗普、黄仁勋、扎克伯格的近期公开动向，核实并生成带原文图片和文末市场观察的中文文章。"

@@ -1,0 +1,2 @@
+.header-links{display:flex;align-items:center;gap:22px;font-size:14px}.header-links a{color:#586c85}.editorial-heading{font-size:23px;font-weight:600;margin-top:28px}.section-kind{font-size:13px;color:#7c8794}.citation{font-size:12px;color:#7b8794;white-space:nowrap}@media(max-width:650px){.header-links{gap:15px}.header-links .local-label{display:none}.editorial-heading{font-size:21px}}
+.article-body .investment-notice,.article-body .investment-notice strong{color:#c62828;font-weight:700}

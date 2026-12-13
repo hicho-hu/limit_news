@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <h1>新闻列表</h1>
+    <p class="muted">财经、企业人物与社会事件，汇集在这里。</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('index', **filters.params()) }}">刷新新闻</a>
+</section>
+<div class="overview" aria-label="新闻统计">
+  <span>已收录 <strong>{{ total }}</strong> 条</span>
+  <span>已有中文 <strong>{{ ready }}</strong> 条</span>
+  <span>待翻译 <strong>{{ total - ready }}</strong> 条</span>
+  {% if latest %}<span class="last-update">最新入库 {{ latest|local_time }}</span>{% endif %}
+</div>
+<form class="filters" method="get" action="{{ url_for('index') }}" role="search">
+  <div class="search-field field">
+    <label for="q">关键词</label>
+    <input id="q" name="q" type="search" value="{{ filters.q }}" placeholder="搜索标题、正文或公司名称" maxlength="200">
+  </div>
+  <div class="field">
+    <label for="source">新闻来源</label>
+    <select id="source" name="source"><option value="">全部来源</option>{% for source in sources %}<option value="{{ source.key }}" {% if filters.source == source.key %}selected{% endif %}>{{ source.name }}</option>{% endfor %}</select>
+  </div>
+  <div class="field">
+    <label for="category">分类</label>
+    <select id="category" name="category"><option value="">全部分类</option>{% for key,label in categories.items() %}<option value="{{ key }}" {% if filters.category == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  </div>
+  <div class="field">
+    <label for="translation">中文状态</label>
+    <select id="translation" name="translation">{% for key,label in translations.items() %}<option value="{{ key }}" {% if filters.translation == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  </div>
+  <div class="field">
+    <label for="hours">时间范围</label>
+    <select id="hours" name="hours">{% for key,label in periods.items() %}<option value="{{ key }}" {% if filters.hours == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+  </div>
+  <button class="button" type="submit">筛选</button>
+</form>
+<div class="results-heading"><span>共 {{ matched }} 条{% if filters.q %}与「{{ filters.q }}」相关的{% endif %}新闻</span><a href="{{ url_for('index') }}">清除筛选</a></div>
+<section class="news-list" aria-label="新闻列表">
+{% for card in cards %}
+  {% set article = card.article %}
+  {% set detail_url = url_for('article_detail', article_id=article.id, **filters.params()) %}
+  <article class="news-item">
+    <div class="news-copy">
+      <div class="article-meta"><span>{{ article.source.name }}</span><span>{{ categories.get(article.source.category, '新闻') }}</span><time>{% if article.published_at %}{{ article.published_at|local_time }}{% else %}采集于 {{ article.fetched_at|local_time }}{% endif %}</time>{% if not card.chinese %}<span class="translation-note">{% if article.translation_status == 'failed' %}翻译待重试{% else %}待翻译{% endif %}</span>{% endif %}</div>
+      <h2><a href="{{ detail_url }}">{{ card.title }}</a></h2>
+      <p class="news-summary">{{ card.summary[:260] }}</p>
+      <div class="tags">{% for tag in (article.market_tags or [])[:3] %}<span class="tag">{{ tag }}</span>{% endfor %}{% if article.impact_label and article.impact_label != '待研判' %}<span class="impact-tag">{{ article.impact_label }} · 初筛</span>{% endif %}</div>
+    </div>
+    {% if card.picture %}<a class="thumbnail" href="{{ detail_url }}" tabindex="-1" aria-hidden="true"><img src="{{ card.picture.src }}" alt="" loading="lazy" width="156" height="104"></a>{% endif %}
+  </article>
+{% else %}
+  <div class="empty-state"><h2>{% if total %}没有找到符合条件的新闻{% else %}暂时还没有新闻{% endif %}</h2><p>{% if total %}试试其他关键词，或放宽来源和时间范围。{% else %}采集任务入库后，刷新即可查看。{% endif %}</p><a class="button secondary" href="{{ url_for('index') }}">{% if total %}查看全部新闻{% else %}刷新列表{% endif %}</a></div>
+{% endfor %}
+</section>
+{% if matched %}
+<nav class="pagination" aria-label="新闻分页">
+  {% if filters.page > 1 %}<a class="button secondary" href="{{ url_for('index', **filters.params(page=filters.page-1)) }}">上一页</a>{% else %}<span class="button disabled" aria-disabled="true">上一页</span>{% endif %}
+  <span>第 {{ filters.page }} / {{ pages }} 页</span>
+  {% if filters.page < pages %}<a class="button secondary" href="{{ url_for('index', **filters.params(page=filters.page+1)) }}">下一页</a>{% else %}<span class="button disabled" aria-disabled="true">下一页</span>{% endif %}
+</nav>
+{% endif %}
+<p class="reading-note">利好、利空标签来自关键词初筛，阅读时请结合原文核实。</p>
+{% endblock %}

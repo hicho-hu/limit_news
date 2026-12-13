@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <title>{% block title %}新闻阅览{% endblock %} · Limit News</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='editorial.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">L</span><span>新闻阅览</span></a>
+      <nav class="header-links" aria-label="主导航"><a href="{{ url_for('index') }}">新闻库</a><a href="{{ url_for('editorials') }}">原创解读</a><span class="local-label">本地资料库</span></nav>
+    </div>
+  </header>
+  <main class="container {% block container_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">仅供个人整理与阅读 · 时间按 {{ timezone_name }} 显示</footer>
+</body>
+</html>

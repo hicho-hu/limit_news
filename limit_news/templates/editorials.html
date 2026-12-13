@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}原创解读{% endblock %}
+{% block content %}
+<section class="page-heading"><div><h1>原创解读</h1><p class="muted">同一事件，多家媒体，独立整理与分析。</p></div><a class="button secondary" href="{{ url_for('editorials') }}">刷新列表</a></section>
+<section class="news-list" aria-label="原创解读列表">
+{% for article in articles %}
+<article class="news-item"><div class="news-copy"><div class="article-meta"><span>综合 {{ article.sources|length }} 家海外媒体</span><time>{{ article.created_at|local_time }}</time><span>{% if article.published_to_wechat_at %}已发布{% else %}待人工审核{% endif %}</span></div><h2><a href="{{ url_for('editorial_detail',article_id=article.id) }}">{{ article.title }}</a></h2><p class="news-summary">{{ article.summary }}</p><div class="tags"><span class="tag">多源整合</span><span class="tag">{{ article.assets|length }} 张配图</span></div></div>{% if article.assets %}<a class="thumbnail" href="{{ url_for('editorial_detail',article_id=article.id) }}" tabindex="-1" aria-hidden="true"><img src="{{ url_for('editorial_image',article_id=article.id,image_index=0) }}" alt="" width="156" height="104"></a>{% endif %}</article>
+{% else %}<div class="empty-state"><h2>暂时还没有原创解读</h2><p>生成后的图文文章会出现在这里，供阅读和审核。</p></div>{% endfor %}
+</section>
+{% endblock %}
